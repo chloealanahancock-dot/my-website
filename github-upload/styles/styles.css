@@ -1,0 +1,68 @@
+body{
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+            color: gray;
+            background-color: rgb(227, 227, 175);
+        }
+        li{
+            font-size: 14px;
+            font-style:italic;
+            font-weight: normal;
+        }
+        a{
+            color: aqua;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+            /* font-weight: bold;
+            font-size: 18px; */
+        }
+        a:visited{
+            color: blue;
+        }
+        .topnav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .topnav a {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 18px;
+            background-color: white;
+            color: #244484;
+            font-size: 20px;
+            font-weight: bold;
+        }
+       .resumelistheading{
+        font-weight: bold;
+        font-style: normal;
+       }
+       .underline{
+        text-decoration: underline;
+       }
+       .justify{text-align:justify;}
+
+       .homebg{
+        background-image: url('../images/simpson_background.webp');
+        background-position: bottom middle;
+       }
+
+       .box1 {
+        border-width: 1px;
+        border-style: solid;
+        border-color: grey;
+
+        border: 1px solid;
+       }
+
+       .box2 {
+        padding: 5px;
+
+       }
+
+       .box3 {
+        margin: 50px;
+
+       }

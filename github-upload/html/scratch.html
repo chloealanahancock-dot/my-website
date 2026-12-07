@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chloe's New York travel page: trip photos, places to explore, and an interactive look at the city.">
+    <title>New York Travel Notes | Chloe Hancock</title>
+    <link rel="stylesheet" href="../styles/scratch.css">
+</head>
+<body id="top">
+    <header class="site-header">
+        <a class="site-name" href="../index.html">Chloe Hancock</a>
+        <nav aria-label="Main navigation">
+            <a href="../index.html">Home</a>
+            <a href="resume.html">Resume</a>
+            <a href="aboutme.html">About Me</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="intro">
+            <p class="eyebrow">Travel notes / New York City</p>
+            <h1>A little slice of New York.</h1>
+            <p class="lead">City views, good food, and time spent exploring. A collection of photos from my trip and ideas for discovering more of New York.</p>
+            <nav class="section-nav" aria-label="On this page">
+                <a href="#explore">Places to explore</a>
+                <a href="#photos">Trip photos</a>
+                <a href="#video">Watch the city</a>
+                <a href="#data">Explore the data</a>
+            </nav>
+        </div>
+
+        <div class="content-block" id="explore">
+            <p class="eyebrow">01 / Explore</p>
+            <h2>Three ways to enjoy the city</h2>
+            <p>A little inspiration for a day of exploring:</p>
+            <!-- An unordered list nested inside each ordered-list item. -->
+            <ol class="explore-list">
+                <li><strong>Make time for the food.</strong>
+                    <ul>
+                        <li>Grab a slice of New York pizza.</li>
+                        <li>Find a neighborhood bakery for a sweet treat.</li>
+                    </ul>
+                </li>
+                <li><strong>Take in the scenery.</strong>
+                    <ul>
+                        <li>Walk through Central Park.</li>
+                        <li>Look for a skyline view along the waterfront.</li>
+                    </ul>
+                </li>
+                <li><strong>Leave room to wander.</strong>
+                    <ul>
+                        <li>Explore a neighborhood on foot.</li>
+                        <li>Bring a camera and notice the small details.</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="content-block" id="photos">
+            <p class="eyebrow">02 / Photo diary</p>
+            <h2>From my camera roll</h2>
+            <div class="photo-grid">
+                <figure>
+                    <img src="../images/New_York.jpeg" alt="Scenery photographed during my trip to New York" loading="lazy">
+                    <figcaption>A moment from my New York trip.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../images/New_York_Pizza.jpeg" alt="A pizza stop during my New York trip" loading="lazy">
+                    <figcaption>There is always time for a pizza stop.</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <div class="content-block" id="video">
+            <p class="eyebrow">03 / Watch</p>
+            <h2>A tour of New York</h2>
+            <p>Get a glimpse of the city in Expedia's New York City Vacation Travel Guide.</p>
+            <iframe class="video-frame" src="https://www.youtube.com/embed/MtCMtC50gwY" title="New York City Vacation Travel Guide by Expedia" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <p class="source">Video by Expedia. <a href="https://www.youtube.com/watch?v=MtCMtC50gwY" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.</p>
+        </div>
+
+        <div class="content-block" id="data">
+            <p class="eyebrow">04 / The city in numbers</p>
+            <h2>Explore New York's Airbnb data</h2>
+            <p>Use the dashboard's controls and hover over its charts to explore the data. This is a published analysis, not a source of current booking prices.</p>
+            <div class="dashboard-container">
+                <iframe class="tableau-frame" src="https://public.tableau.com/views/AirBnB_16968832906820/AirBNBAnalysis?:showVizHome=no&amp;:embed=true&amp;:toolbar=yes" title="Interactive New York City Airbnb dashboard by Frederick Soh" loading="lazy" allowfullscreen></iframe>
+            </div>
+            <p class="source">Dashboard by Frederick Soh on Tableau Public. <a href="https://public.tableau.com/app/profile/frederick2489/viz/AirBnB_16968832906820/AirBNBAnalysis" target="_blank" rel="noopener noreferrer">Open the interactive dashboard in a new tab</a>.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>Chloe Hancock / New York travel notes</p>
+        <a href="#top">Back to top &uarr;</a>
+    </footer>
+</body>
+</html>
