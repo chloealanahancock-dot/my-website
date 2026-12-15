@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Day in New York | Chloe's Trip Planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f1e9;color:#26364a;font:17px/1.6 Arial,Helvetica,sans-serif}a{color:#254b72;text-underline-offset:4px}header,main,footer{max-width:1120px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}header a{font-weight:bold}.eyebrow{color:#8a3c24;text-transform:uppercase;font-size:12px;letter-spacing:2px;font-weight:bold}h1,h2,h3{font-family:Georgia,serif;color:#1c324c;line-height:1.15}h1{font-size:clamp(40px,7vw,70px);margin:12px 0 20px;max-width:800px}h2{font-size:28px;margin:0 0 18px}h3{font-size:22px;margin:4px 0 10px}.lead{max-width:700px;font-size:20px}.layout{display:grid;grid-template-columns:320px 1fr;gap:28px;margin-top:36px;align-items:start}.panel{padding:26px;background:#fffdf9;border:1px solid #dfd9ce;border-radius:20px}label,legend{font-weight:bold}input[type=number],select{width:100%;padding:12px;border:1px solid #aeb5bc;border-radius:10px;background:white;color:#26364a;font:inherit;margin:6px 0 18px}fieldset{border:0;padding:0;margin:0 0 20px}legend{margin-bottom:10px}.interest{display:block;font-weight:normal;margin:8px 0}input[type=checkbox]{width:18px;height:18px;accent-color:#254b72;vertical-align:middle;margin-right:8px}button,.button{border:1px solid #254b72;border-radius:12px;padding:12px 16px;background:#254b72;color:white;font:700 15px/1.4 Arial;cursor:pointer;text-decoration:none}button:hover{background:#193550}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:white;color:#254b72}.secondary:hover{background:#e9eef3}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a44e30;outline-offset:4px}.full{width:100%}.small{font-size:13px;color:#52606e}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.stat{padding:16px;background:#e9eee8;border-radius:12px}.stat strong{display:block;font-size:25px;color:#234439}.stat span{font-size:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.timeline{list-style:none;padding:0;margin:0}.stop{border-top:1px solid #dfd9ce;padding:22px 0}.stop:last-child{padding-bottom:0}.stop-top{display:flex;justify-content:space-between;align-items:start;gap:12px}.stop p{margin:8px 0}.meta{font-size:13px;color:#52606e}.lock{flex-shrink:0;font-size:13px;padding:8px 12px}.lock[aria-pressed=true]{background:#e7efe5;color:#234439;border-color:#234439}.notice{padding:14px 18px;border-left:4px solid #a44e30;background:#fff8ed;margin-bottom:20px}.empty{padding:30px 0}.summary{font-size:14px}footer{font-size:13px;padding-bottom:40px}details{margin-top:28px}summary{cursor:pointer;font-weight:bold}@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}header,main,footer{padding:18px}.panel{padding:20px}}@media print{body{background:white}header,form,.actions,.lock,footer,details,.notice{display:none!important}.layout{display:block}main{max-width:none}.panel{border:0;padding:0}.stop{break-inside:avoid}h1{font-size:32px}.lead,.eyebrow{display:none}}
+</style>
+</head>
+<body>
+<header><a href="scratch.html">&larr; New York travel notes</a><span>Chloe Hancock / The day-trip lab</span></header>
+<main>
+<p class="eyebrow">Your day. Your budget. Your New York.</p>
+<h1>A little planning.<br>A lot of possibility.</h1>
+<p class="lead">Build a day around what you love. Keep your favorite stops, shuffle the rest, and see how far your time and budget can go.</p>
+<div class="layout">
+<form id="planner" class="panel">
+<h2>Make it your day</h2>
+<label for="budget">Spending budget per person ($)</label><input id="budget" type="number" min="0" max="500" step="1" value="50" required>
+<label for="hours">Time available</label><select id="hours"><option value="2">2 hours · a quick escape</option><option value="4" selected>4 hours · half a day</option><option value="6">6 hours · take your time</option><option value="8">8 hours · the full adventure</option></select>
+<fieldset><legend>What sounds like you?</legend><label class="interest"><input type="checkbox" name="interest" value="food" checked>Food &amp; treats</label><label class="interest"><input type="checkbox" name="interest" value="views" checked>Views &amp; photography</label><label class="interest"><input type="checkbox" name="interest" value="parks">Parks &amp; slow strolls</label><label class="interest"><input type="checkbox" name="interest" value="culture">Art &amp; architecture</label></fieldset>
+<button class="full" type="submit">Build my day &rarr;</button>
+<p class="small">Changing these settings clears your locks when you build a new day.</p>
+<p class="small">Illustrative estimates for this student app. Budget covers the listed stops only; travel, tips, and other spending are extra. Each gap includes a 30-minute travel allowance, not a calculated route.</p>
+</form>
+<section class="panel" aria-labelledby="result-heading">
+<p class="eyebrow">One city, your own itinerary</p><h2 id="result-heading">Your day awaits</h2>
+<p id="message" role="status" aria-live="polite">Choose your interests, then build your day.</p>
+<div id="results" hidden>
+<div class="stats"><div class="stat"><strong id="cost"></strong><span>estimated stop costs</span></div><div class="stat"><strong id="duration"></strong><span>including travel buffers</span></div><div class="stat"><strong id="remaining"></strong><span>budget left over</span></div></div>
+<p id="summary" class="summary"></p>
+<div class="actions"><button type="button" id="shuffle">Shuffle unlocked stops</button><button type="button" id="unlock" class="secondary">Unlock all</button><button type="button" id="print" class="secondary">Print / save PDF</button></div>
+<ol id="stops" class="timeline"></ol>
+</div>
+<noscript><p>This interactive planner needs JavaScript enabled in your browser.</p></noscript>
+</section>
+</div>
+<details><summary>How your day is built</summary><p>The planner compares combinations of up to five stops that match your selected interests, checks their estimated cost and time, and favors fuller days with a mix of interests. Stops are grouped in a rough north-to-south order. Locks keep an activity in your next shuffle, though its position can change.</p><p>These are sample plans, not live bookings. Check opening hours, access, prices, weather, and actual travel times before a real visit. Food amounts are sample spending allowances. Browse the <a href="https://www.iloveny.com/places-to-go/new-york-city-guide/spotlight-new-york-city/" target="_blank" rel="noopener noreferrer">official New York visitor guide</a> for destination information.</p></details>
+</main>
+<footer>Created by Chloe Hancock in collaboration with AI for a web development assignment. <a href="scratch.html">Back to the scratch page</a>.</footer>
+<script>
+'use strict';
+// Sample planning data, not live prices or travel times.
+const activities = [
+{id:'central',name:'Central Park wander',area:'Central Park',tags:['parks','views'],cost:0,minutes:75,order:1,desc:'Slow down for paths, trees, and a few photos.'},
+{id:'coffee',name:'Coffee & a pastry',area:'Midtown',tags:['food'],cost:12,minutes:30,order:2,desc:'Set aside a little time for a neighborhood café.'},
+{id:'grand',name:'Grand Central architecture stop',area:'Midtown',tags:['culture','views'],cost:0,minutes:40,order:3,desc:'Look up and take in the details of the main concourse.'},
+{id:'bryant',name:'Bryant Park pause',area:'Midtown',tags:['parks'],cost:0,minutes:40,order:4,desc:'A pocket of green for a slower moment in the city.'},
+{id:'pizza',name:'A New York pizza break',area:'Midtown',tags:['food'],cost:10,minutes:35,order:5,desc:'Make room for a slice and something to drink.'},
+{id:'highline',name:'Walk the High Line',area:'Chelsea',tags:['parks','views','culture'],cost:0,minutes:60,order:6,desc:'Explore an elevated park with a different view of the city.'},
+{id:'market',name:'Chelsea food stop',area:'Chelsea',tags:['food'],cost:24,minutes:55,order:7,desc:'Leave time to browse and choose a casual meal.'},
+{id:'sketch',name:'An architecture sketch break',area:'Flatiron',tags:['culture','views'],cost:0,minutes:35,order:8,desc:'Bring your own notebook and sketch an architectural detail from the sidewalk.'},
+{id:'washington',name:'Washington Square stroll',area:'Greenwich Village',tags:['parks','culture'],cost:0,minutes:45,order:9,desc:'Pause around the arch and enjoy the neighborhood atmosphere.'},
+{id:'dessert',name:'A Village dessert detour',area:'Greenwich Village',tags:['food'],cost:9,minutes:30,order:10,desc:'Save a little of your budget for something sweet.'},
+{id:'soho',name:'SoHo photo walk',area:'SoHo',tags:['views','culture'],cost:0,minutes:50,order:11,desc:'Look for interesting facades and street details as you wander.'},
+{id:'bridge',name:'Brooklyn Bridge walk',area:'Lower Manhattan → Brooklyn',tags:['views'],cost:0,minutes:75,order:12,desc:'Take a relaxed walk across the bridge with time for skyline photos.'},
+{id:'waterfront',name:'Brooklyn waterfront pause',area:'Brooklyn Bridge Park',tags:['parks','views'],cost:0,minutes:60,order:13,desc:'Finish with some breathing room beside the water.'},
+{id:'picnic',name:'A picnic by the water',area:'Brooklyn Bridge Park',tags:['food','parks'],cost:18,minutes:60,order:14,desc:'Pick up a simple meal to enjoy beside the waterfront.'}
+];
+const labels = {food:'Food',views:'Views',parks:'Parks',culture:'Culture'};
+function totals(stops){return {cost:stops.reduce((n,a)=>n+a.cost,0),minutes:stops.reduce((n,a)=>n+a.minutes,0)+Math.max(0,stops.length-1)*30};}
+function signature(stops){return stops.map(a=>a.id).sort().join(',');}
+function choosePlan(settings,locked=[],previous=[],random=Math.random){
+ const pool=activities.filter(a=>a.tags.some(t=>settings.interests.includes(t)));
+ const previousKey=signature(previous);let best=null,bestScore=-Infinity,fallback=null;
+ for(let mask=1;mask<(1<<pool.length);mask++){
+  const chosen=pool.filter((a,i)=>mask&(1<<i));
+  if(chosen.length>5||!locked.every(id=>chosen.some(a=>a.id===id)))continue;
+  const total=totals(chosen);
+  if(total.cost>settings.budget||total.minutes>settings.minutes)continue;
+  if(signature(chosen)===previousKey){fallback=chosen;continue;}
+  const variety=new Set(chosen.flatMap(a=>a.tags.filter(t=>settings.interests.includes(t)))).size;
+  const score=total.minutes/settings.minutes*4+variety*1.5+random()*5;
+  if(score>bestScore){best=chosen;bestScore=score;}
+ }
+ return (best||fallback||[]).sort((a,b)=>a.order-b.order);
+}
+// User interface
+let current=[],locked=new Set(),settings=null;
+const $=id=>document.getElementById(id);
+const form=$('planner');
+const money=n=>'$'+n;
+const time=n=>Math.floor(n/60)+'h '+String(n%60).padStart(2,'0')+'m';
+function message(text){$('message').textContent=text;}
+function render(){
+ $('results').hidden=current.length===0;
+ $('result-heading').textContent=current.length?'Your New York day':'Your day awaits';
+ if(!current.length)return;
+ const total=totals(current);
+ $('cost').textContent=money(total.cost);$('duration').textContent=time(total.minutes);$('remaining').textContent=money(settings.budget-total.cost);
+ $('summary').textContent=current.length+' stops · '+time(settings.minutes-total.minutes)+' unscheduled · '+locked.size+' locked. Starts when you arrive at your first stop.';
+ $('unlock').disabled=locked.size===0;
+ $('shuffle').disabled=current.every(a=>locked.has(a.id));
+ $('stops').replaceChildren();let elapsed=0;
+ current.forEach((a,i)=>{
+  const li=document.createElement('li');li.className='stop';
+  const top=document.createElement('div');top.className='stop-top';
+  const text=document.createElement('div');
+  const meta=document.createElement('p');meta.className='meta';meta.textContent='STOP '+(i+1)+' · '+time(elapsed)+'–'+time(elapsed+a.minutes)+' into your day';
+  const title=document.createElement('h3');title.textContent=a.name;
+  text.append(meta,title);
+  const button=document.createElement('button');button.type='button';button.className='secondary lock';button.setAttribute('aria-pressed',String(locked.has(a.id)));button.setAttribute('aria-label',(locked.has(a.id)?'Unlock ':'Lock ')+a.name);button.textContent=locked.has(a.id)?'Locked ✓':'Lock stop';
+  button.addEventListener('click',()=>{if(locked.has(a.id))locked.delete(a.id);else locked.add(a.id);render();message(locked.size+' stop(s) locked. Locked stops stay when you shuffle.');const target=Array.from($('stops').querySelectorAll('button'))[i];target.focus();});
+  top.append(text,button);
+  const info=document.createElement('p');info.className='meta';info.textContent=a.area+' · '+a.tags.map(t=>labels[t]).join(' / ')+' · '+a.minutes+' min · '+money(a.cost)+' estimate';
+  const desc=document.createElement('p');desc.textContent=a.desc;
+  li.append(top,info,desc);
+  if(i<current.length-1){const gap=document.createElement('p');gap.className='small';gap.textContent='+ 30-minute travel allowance before the next stop';li.append(gap);}
+  $('stops').append(li);elapsed+=a.minutes+30;
+ });
+}
+form.addEventListener('submit',event=>{
+ event.preventDefault();const interests=Array.from(form.querySelectorAll('input[name=interest]:checked'),el=>el.value);
+ if(!interests.length){message('Choose at least one interest to build your day.');form.querySelector('input[name=interest]').focus();return;}
+ settings={budget:Number($('budget').value),minutes:Number($('hours').value)*60,interests};locked.clear();current=choosePlan(settings);render();
+ message(current.length?'Your day is ready. Lock the stops you love, then shuffle to explore another combination.':'No stops fit those choices. Try a larger budget or select Parks, Views, or Culture for no-cost options.');
+});
+form.addEventListener('input',()=>{if(settings){$('results').hidden=true;message('Your choices changed. Select “Build my day” to apply them and clear previous locks.');}});
+$('shuffle').addEventListener('click',()=>{const before=signature(current);current=choosePlan(settings,Array.from(locked),current);render();message(signature(current)===before?'This is the only combination that fits your limits and locks. Unlock a stop or change your choices for more options.':'A fresh combination, with your locked stops kept.');});
+$('unlock').addEventListener('click',()=>{locked.clear();render();message('All stops unlocked. Shuffle to explore another day.');$('shuffle').focus();});
+$('print').addEventListener('click',()=>window.print());
+</script>
+</body>
+</html>
